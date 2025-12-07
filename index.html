@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Book - Full Stack</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-address-book"></i> Contact Book</h1>
+            <p class="subtitle">Full-Stack Application</p>
+            <div class="server-status">
+                <span id="statusDot" class="status-dot offline"></span>
+                <span id="statusText">Connecting to server...</span>
+            </div>
+        </header>
+
+        <div class="app-container">
+            <!-- Left Column: Add Contact Form -->
+            <div class="left-column">
+                <div class="card">
+                    <h2><i class="fas fa-user-plus"></i> Add New Contact</h2>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name"><i class="fas fa-user"></i> Name</label>
+                            <input type="text" id="name" placeholder="Enter full name" required>
+                            <div class="error-message" id="nameError"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+                            <input type="tel" id="phone" placeholder="+1 (555) 123-4567" required>
+                            <div class="error-message" id="phoneError"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                            <input type="email" id="email" placeholder="example@domain.com" required>
+                            <div class="error-message" id="emailError"></div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Contact
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Server Information Card -->
+                <div class="card server-info">
+                    <h2><i class="fas fa-server"></i> Server Info</h2>
+                    <div class="info-item">
+                        <span class="info-label">Backend URL:</span>
+                        <span class="info-value" id="backendUrl">http://localhost:5001</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">API Endpoint:</span>
+                        <span class="info-value">/api/contacts</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Total Contacts:</span>
+                        <span class="info-value" id="totalContacts">0</span>
+                    </div>
+                    <button id="refreshBtn" class="btn btn-secondary">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column: Search and Contacts List -->
+            <div class="right-column">
+                <div class="card">
+                    <!-- Search Section -->
+                    <div class="search-section">
+                        <h2><i class="fas fa-search"></i> Search Contacts</h2>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Type to search by name...">
+                            <button id="clearSearch" class="btn-icon">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Contacts Header -->
+                    <div class="contacts-header">
+                        <h2><i class="fas fa-users"></i> All Contacts 
+                            <span class="badge" id="contactCount">0</span>
+                        </h2>
+                        <button id="clearAll" class="btn btn-danger" title="Delete all contacts">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+
+                    <!-- Contacts List -->
+                    <div id="contactList" class="contact-list">
+                        <div class="empty-state">
+                            <i class="fas fa-address-book fa-3x"></i>
+                            <p>Loading contacts...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Contact Book - Full Stack Application &copy; 2024 | Task 5</p>
+            <p class="tech-stack">
+                <i class="fas fa-code"></i> Built with: Node.js, Express, HTML5, CSS3, JavaScript
+            </p>
+        </footer>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-exclamation-triangle"></i> Confirm Delete</h3>
+            <p id="deleteMessage">Are you sure you want to delete this contact?</p>
+            <div class="modal-buttons">
+                <button id="cancelDelete" class="btn btn-secondary">Cancel</button>
+                <button id="confirmDelete" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
